@@ -85,11 +85,7 @@ export function QuickEnquiryForm({ defaultDestination = "" }: { defaultDestinati
       return;
     }
 
-    const cleanDest = sanitizeInput(destination, 160);
-    if (cleanDest.length < 2) {
-      setFieldError("Please select or type your preferred destination.");
-      return;
-    }
+    const cleanDest = sanitizeInput(destination, 160) || "Customised Holiday Enquiry";
 
     const dateCheck = validateTravelDates(travelDate, undefined, false);
     if (!dateCheck.valid) {
@@ -267,12 +263,11 @@ export function QuickEnquiryForm({ defaultDestination = "" }: { defaultDestinati
 
               <div>
                 <label htmlFor="qe-dest" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  {t("form.destination")} *
+                  {t("form.destination")}
                 </label>
                 <input
                   id="qe-dest"
                   list="jsr-destination-options"
-                  required
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="Darjeeling, Sikkim, Kashmir..."

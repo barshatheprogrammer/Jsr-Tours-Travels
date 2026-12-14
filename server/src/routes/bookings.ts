@@ -37,6 +37,10 @@ const bookingSchema = z.object({
   websiteTrap: z.string().optional(),
   turnstileToken: z.string().optional(),
   emailNotificationChannel: z.string().max(40).optional(),
+  referenceCode: z
+    .string()
+    .regex(/^JSR-BKG-\d{6}-[A-Z0-9]{4,8}$/)
+    .optional(),
 });
 
 bookingsRouter.get("/", (req, res) => {
@@ -128,7 +132,7 @@ bookingsRouter.post("/", async (req, res) => {
       }
     }
 
-    const referenceCode = generateReferenceCode("BKG");
+    const referenceCode = parsed.data.referenceCode || generateReferenceCode("BKG");
     const nowIso = new Date().toISOString();
 
     const bookingRecord = {

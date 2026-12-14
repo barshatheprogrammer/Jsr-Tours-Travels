@@ -22,6 +22,10 @@ const callbackSchema = z.object({
   websiteTrap: z.string().optional(),
   turnstileToken: z.string().optional(),
   emailNotificationChannel: z.string().max(40).optional(),
+  referenceCode: z
+    .string()
+    .regex(/^JSR-CBK-\d{6}-[A-Z0-9]{4,8}$/)
+    .optional(),
 });
 
 callbacksRouter.post("/", async (req, res) => {
@@ -58,7 +62,7 @@ callbacksRouter.post("/", async (req, res) => {
       return;
     }
 
-    const referenceCode = generateReferenceCode("CBK");
+    const referenceCode = parsed.data.referenceCode || generateReferenceCode("CBK");
     const record = {
       id: `cbk-${Date.now()}`,
       referenceCode,

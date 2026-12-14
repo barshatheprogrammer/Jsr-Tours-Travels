@@ -14,10 +14,10 @@ export const ENQUIRY_ERROR_MESSAGE =
   "We could not submit your enquiry at this moment. Please try again or contact us directly via WhatsApp at +91 7679829350.";
 
 const NOT_APPLICABLE = "Not applicable";
-const THROTTLE_COOLDOWN_MS = 10_000;
+const THROTTLE_COOLDOWN_MS = 3_000;
 const WINDOW_LIMIT_MS = 5 * 60_000;
-const MAX_SUBMISSIONS_PER_WINDOW = 6;
-const DUPLICATE_TTL_MS = 2 * 60_000;
+const MAX_SUBMISSIONS_PER_WINDOW = 10;
+const DUPLICATE_TTL_MS = 15_000;
 const MIN_HUMAN_INTERACTION_MS = 400;
 const STORAGE_KEY = "jsr_enquiry_guard_v1";
 
@@ -486,20 +486,20 @@ export async function submitEnquiryWithEmailJs(
     openWhatsAppOnSuccess = true,
   } = options;
 
-  const fallbackRef = existingReferenceId || generateClientReferenceId(referencePrefix);
-  const previewParams = buildEmailJsTemplateParams({
+  const referenceId = existingReferenceId || generateClientReferenceId(referencePrefix);
+  const finalParams = buildEmailJsTemplateParams({
     ...templateInput,
-    referenceId: fallbackRef,
+    referenceId,
   });
-  const fallbackWaMessage = buildEnquiryWhatsAppMessage(previewParams);
-  const fallbackWaUrl = buildWhatsAppUrl(fallbackWaMessage);
+  const finalWaMessage = buildEnquiryWhatsAppMessage(finalParams);
+  const finalWaUrl = buildWhatsAppUrl(finalWaMessage);
 
   // Honeypot anti-spam check
   if (websiteTrap && websiteTrap.trim().length > 0) {
     return {
       ok: false,
-      referenceId: fallbackRef,
-      whatsappUrl: fallbackWaUrl,
+      referenceId,
+      whatsappUrl: finalWaUrl,
       whatsappMessage: "",
       error: "Invalid form submission detected.",
       isValidationError: true,
@@ -510,8 +510,8 @@ export async function submitEnquiryWithEmailJs(
   if (mountedAt && Date.now() - mountedAt < MIN_HUMAN_INTERACTION_MS) {
     return {
       ok: false,
-      referenceId: fallbackRef,
-      whatsappUrl: fallbackWaUrl,
+      referenceId,
+      whatsappUrl: finalWaUrl,
       whatsappMessage: "",
       error: "Please take a moment to review your details before submitting.",
       isValidationError: true,
@@ -523,8 +523,8 @@ export async function submitEnquiryWithEmailJs(
   if (turnstileSiteKey && !turnstileToken) {
     return {
       ok: false,
-      referenceId: fallbackRef,
-      whatsappUrl: fallbackWaUrl,
+      referenceId,
+      whatsappUrl: finalWaUrl,
       whatsappMessage: "",
       error: "Please complete the human verification check before submitting.",
       isValidationError: true,
@@ -535,55 +535,41 @@ export async function submitEnquiryWithEmailJs(
   if (inFlightForms.has(formKey)) {
     return {
       ok: false,
-      referenceId: fallbackRef,
-      whatsappUrl: fallbackWaUrl,
+      referenceId,
+      whatsappUrl: finalWaUrl,
       whatsappMessage: "",
       error: "Your enquiry is currently being processed. Please wait.",
       isValidationError: true,
     };
   }
 
-  const fingerprint = buildSubmissionFingerprint(previewParams);
+  const fingerprint = buildSubmissionFingerprint(finalParams);
   const guardCheck = checkSubmissionGuards(fingerprint, Boolean(existingReferenceId));
   if (!guardCheck.allowed) {
     return {
       ok: false,
-      referenceId: fallbackRef,
-      whatsappUrl: fallbackWaUrl,
+      referenceId,
+      whatsappUrl: finalWaUrl,
       whatsappMessage: "",
       error: guardCheck.error,
       isValidationError: true,
     };
   }
 
-  // Open WhatsApp tab synchronously inside the click gesture so browser popup blockers allow it.
-  let waWindow: Window | null = null;
+  // Open WhatsApp directly and synchronously inside the user's click/submit gesture
+  // so browsers never block it and the chat opens immediately without waiting on network calls.
+  let openedInNewTab = false;
   if (openWhatsAppOnSuccess && typeof window !== "undefined") {
     try {
-      waWindow = window.open("", "_blank");
-      if (waWindow) {
-        waWindow.document.title = "Connecting to JSR Tours and Travels WhatsApp...";
-        waWindow.document.body.innerHTML =
-          '<p style="font-family:sans-serif;padding:24px;color:#0f172a;">Connecting your details to JSR Tours and Travels on WhatsApp...</p>';
-      }
+      const waWin = window.open(finalWaUrl, "_blank", "noopener,noreferrer");
+      openedInNewTab = Boolean(waWin);
     } catch {
-      waWindow = null;
+      openedInNewTab = false;
     }
   }
 
-  const closePendingWaWindow = () => {
-    try {
-      if (waWindow && !waWindow.closed) {
-        waWindow.close();
-      }
-    } catch {
-      // Ignore cross-origin / window close errors
-    }
-  };
-
   inFlightForms.add(formKey);
   try {
-    let referenceId = existingReferenceId || "";
     let backendData: Record<string, unknown> | null = existingBackendData || null;
 
     // 1. Persist to backend API (unless this is a retry for an already-saved record)
@@ -592,8 +578,10 @@ export async function submitEnquiryWithEmailJs(
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          keepalive: true,
           body: JSON.stringify({
             ...backendPayload,
+            referenceCode: referenceId,
             websiteTrap: websiteTrap || "",
             turnstileToken: turnstileToken || undefined,
             emailNotificationChannel: "emailjs",
@@ -610,13 +598,11 @@ export async function submitEnquiryWithEmailJs(
           parsedJson = null;
         }
 
-        // Strict 4xx validation / rate-limit / spam errors must stop submission
-        if (res.status >= 400 && res.status < 500) {
-          closePendingWaWindow();
+        if (res.status >= 400 && res.status < 500 && !openedInNewTab) {
           return {
             ok: false,
-            referenceId: fallbackRef,
-            whatsappUrl: fallbackWaUrl,
+            referenceId,
+            whatsappUrl: finalWaUrl,
             whatsappMessage: "",
             error:
               (typeof parsedJson?.error === "string" && parsedJson.error) ||
@@ -627,27 +613,11 @@ export async function submitEnquiryWithEmailJs(
 
         if (res.ok && parsedJson) {
           backendData = parsedJson;
-          referenceId = extractReferenceFromBackend(parsedJson) || fallbackRef;
-        } else {
-          // 5xx proxy/backend outage: still proceed directly to WhatsApp with generated referenceId
-          referenceId = fallbackRef;
         }
       } catch {
-        // Network / backend unreachable: still proceed directly to WhatsApp so customer enquiries arrive
-        referenceId = fallbackRef;
+        // Network / backend unreachable: WhatsApp still opened and customer enquiries still arrive
       }
     }
-
-    if (!referenceId) {
-      referenceId = fallbackRef;
-    }
-
-    const finalParams = buildEmailJsTemplateParams({
-      ...templateInput,
-      referenceId,
-    });
-    const finalWaMessage = buildEnquiryWhatsAppMessage(finalParams);
-    const finalWaUrl = buildWhatsAppUrl(finalWaMessage);
 
     // 2. Dispatch EmailJS notification as best-effort (never block direct WhatsApp handoff)
     try {
@@ -674,15 +644,10 @@ export async function submitEnquiryWithEmailJs(
 
     recordSuccessfulSubmission(fingerprint, referenceId);
 
-    // 3. Connect user directly to JSR's WhatsApp with all submitted details
-    if (openWhatsAppOnSuccess && typeof window !== "undefined") {
+    // 3. Fallback same-tab navigation only if browser blocked opening a new tab
+    if (openWhatsAppOnSuccess && !openedInNewTab && typeof window !== "undefined") {
       try {
-        if (waWindow && !waWindow.closed) {
-          waWindow.opener = null;
-          waWindow.location.href = finalWaUrl;
-        } else {
-          window.location.assign(finalWaUrl);
-        }
+        window.location.assign(finalWaUrl);
       } catch {
         // Fallback link remains available on EnquirySuccessCard
       }

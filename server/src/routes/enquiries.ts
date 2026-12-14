@@ -43,6 +43,10 @@ const enquirySchema = z.object({
   websiteTrap: z.string().optional(),
   turnstileToken: z.string().optional(),
   emailNotificationChannel: z.string().max(40).optional(),
+  referenceCode: z
+    .string()
+    .regex(/^JSR-ENQ-\d{6}-[A-Z0-9]{4,8}$/)
+    .optional(),
 });
 
 enquiriesRouter.get("/", (req, res) => {
@@ -96,7 +100,7 @@ enquiriesRouter.post("/", async (req, res) => {
       return;
     }
 
-    const referenceCode = generateReferenceCode("ENQ");
+    const referenceCode = parsed.data.referenceCode || generateReferenceCode("ENQ");
     const now = new Date().toISOString();
 
     const record = {
