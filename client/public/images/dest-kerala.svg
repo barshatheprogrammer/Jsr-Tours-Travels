@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#064E3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#sky)"/>
+  <circle cx="620" cy="340" r="80" fill="#FEF3C7"/>
+  <rect y="500" width="1200" height="400" fill="url(#water)"/>
+  <path d="M0 500 Q300 470 600 500 T1200 490 L1200 520 L0 520 Z" fill="#065F46"/>
+  <path d="M430 580 L760 580 L810 620 L390 620 Z" fill="#78350F"/>
+  <path d="M470 580 C500 520 690 520 720 580 Z" fill="#B45309"/>
+  <rect x="530" y="545" width="45" height="22" rx="4" fill="#FDE68A" opacity="0.8"/>
+  <rect x="615" y="545" width="45" height="22" rx="4" fill="#FDE68A" opacity="0.8"/>
+  <ellipse cx="600" cy="655" rx="180" ry="14" fill="#FDE68A" opacity="0.25"/>
+  <path d="M120 520 C130 410 155 330 185 260" stroke="#064E3B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M185 260 C130 220 80 235 55 265 C105 255 145 258 185 260 Z" fill="#047857"/>
+  <path d="M185 260 C235 215 290 220 320 250 C270 245 225 252 185 260 Z" fill="#047857"/>
+</svg>

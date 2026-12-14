@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="45%" stop-color="#0EA5E9"/>
+      <stop offset="80%" stop-color="#F59E0B" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="55%" r="28%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="580" fill="url(#sky)"/>
+  <circle cx="880" cy="430" r="240" fill="url(#sun)"/>
+  <circle cx="880" cy="430" r="68" fill="#FEF3C7" opacity="0.95"/>
+  <rect y="540" width="1600" height="220" fill="url(#sea)"/>
+  <path d="M0 570 Q280 555 560 572 T1120 568 T1600 574 L1600 620 L0 620 Z" fill="#38BDF8" opacity="0.22"/>
+  <ellipse cx="880" cy="605" rx="220" ry="18" fill="#FDE68A" opacity="0.35"/>
+  <ellipse cx="880" cy="645" rx="140" ry="10" fill="#F59E0B" opacity="0.28"/>
+  <path d="M0 720 Q420 675 880 715 T1600 690 L1600 900 L0 900 Z" fill="#E2B887"/>
+  <path d="M0 750 Q450 705 920 742 T1600 720 L1600 900 L0 900 Z" fill="#D4A373" opacity="0.7"/>
+  <path d="M180 900 C205 710 235 550 280 410" stroke="#0F172A" stroke-width="18" stroke-linecap="round"/>
+  <g fill="#064E3B">
+    <path d="M280 410 C220 355 150 365 110 400 C170 390 230 398 280 410 Z"/>
+    <path d="M280 410 C245 320 185 280 140 285 C195 315 242 360 280 410 Z"/>
+    <path d="M280 410 C320 325 385 300 440 315 C380 340 330 370 280 410 Z"/>
+    <path d="M280 410 C350 385 420 405 460 445 C395 425 335 415 280 410 Z"/>
+    <path d="M280 410 C215 415 155 445 120 485 C175 455 225 430 280 410 Z"/>
+  </g>
+  <path d="M1420 900 C1390 730 1360 580 1320 455" stroke="#0F172A" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#064E3B">
+    <path d="M1320 455 C1260 400 1190 410 1150 445 C1210 435 1270 442 1320 455 Z"/>
+    <path d="M1320 455 C1295 365 1235 325 1195 330 C1245 360 1285 405 1320 455 Z"/>
+    <path d="M1320 455 C1365 370 1430 350 1480 365 C1420 390 1370 420 1320 455 Z"/>
+    <path d="M1320 455 C1390 430 1455 450 1495 490 C1430 470 1375 460 1320 455 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "jsr-tours-and-travels",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "node -e \"const { spawn } = require('child_process'); const opts = { stdio: 'inherit', shell: true }; const s = spawn('npm', ['--prefix', 'server', 'run', 'dev'], opts); const c = spawn('npm', ['--prefix', 'client', 'run', 'dev'], opts); const stop = () => { s.kill(); c.kill(); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+  }
+}
