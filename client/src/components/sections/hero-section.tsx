@@ -58,7 +58,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Featured Travel Destinations Hero"
-      className="relative min-h-[78vh] lg:min-h-[84vh] flex items-center overflow-hidden bg-[#0F172A] text-white"
+      className="relative min-h-[64vh] sm:min-h-[76vh] lg:min-h-[84vh] flex items-center overflow-hidden bg-[#0F172A] text-white"
     >
       {/* Background Image Slider */}
       <AnimatePresence mode="wait">
@@ -86,18 +86,18 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-[#0F172A]/40" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24 w-full">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-amber-300">
-            <Compass className="w-4 h-4 text-emerald-400" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24 lg:py-24 w-full">
+        <div className="max-w-3xl space-y-5 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-amber-300">
+            <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{current.badge}</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-poppins)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+          <h1 className="font-[family-name:var(--font-poppins)] text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.14] text-white">
             {t("hero.heading")}
           </h1>
 
-          <p className="text-lg sm:text-2xl font-semibold text-amber-300">
+          <p className="text-base sm:text-2xl font-semibold text-amber-300">
             {t("hero.subheading")}
           </p>
 
@@ -105,14 +105,14 @@ export function HeroSection() {
             {t("hero.description")}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link href="/packages">
-              <Button variant="gold" size="lg" className="font-bold shadow-lg">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
+            <Link href="/packages" className="w-full sm:w-auto">
+              <Button variant="gold" size="lg" className="w-full sm:w-auto font-bold shadow-lg">
                 {t("hero.ctaExplore")}
               </Button>
             </Link>
-            <Link href="/trip-planner">
-              <Button variant="sky" size="lg" className="font-semibold shadow-lg">
+            <Link href="/trip-planner" className="w-full sm:w-auto">
+              <Button variant="sky" size="lg" className="w-full sm:w-auto font-semibold shadow-lg">
                 <Sparkles className="w-4 h-4" />
                 {t("hero.ctaPlan")}
               </Button>
@@ -123,8 +123,9 @@ export function HeroSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              className="w-full sm:w-auto"
             >
-              <Button variant="emerald" size="lg" className="font-semibold shadow-lg">
+              <Button variant="emerald" size="lg" className="w-full sm:w-auto font-semibold shadow-lg">
                 <MessageCircle className="w-4.5 h-4.5" />
                 {t("hero.ctaWhatsapp")}
               </Button>
@@ -133,7 +134,7 @@ export function HeroSection() {
         </div>
 
         {/* Accessible Slider Playback Controls */}
-        <div className="mt-10 flex items-center justify-between gap-4">
+        <div className="mt-8 sm:mt-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
             {HERO_SLIDES.map((s, i) => (
               <button

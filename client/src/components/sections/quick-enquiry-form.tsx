@@ -181,9 +181,9 @@ export function QuickEnquiryForm({ defaultDestination = "" }: { defaultDestinati
     <section
       id="quick-enquiry"
       aria-label="Quick Travel Enquiry Form"
-      className="relative z-20 -mt-12 max-w-6xl mx-auto px-4 sm:px-6"
+      className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-12 max-w-6xl mx-auto px-4 sm:px-6"
     >
-      <div className="rounded-3xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8">
+      <div className="rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200/90 dark:border-slate-800 p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-6">
           <div>
             <h2 className="font-[family-name:var(--font-poppins)] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">

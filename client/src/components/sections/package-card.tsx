@@ -166,29 +166,29 @@ export function PackageCard({ pkg }: { pkg: TourPackage }) {
           {compareNote && <p className="text-[11px] text-amber-600 font-medium">{compareNote}</p>}
 
           <div className="grid grid-cols-2 gap-2">
-            <Link href={`/packages/${pkg.slug}`}>
-              <Button variant="outline" size="sm" className="w-full">
-                {t("pkg.viewDetails")}
+            <Link href={`/packages/${pkg.slug}`} className="min-w-0">
+              <Button variant="outline" size="sm" className="w-full px-2 text-[11px] sm:text-xs">
+                <span className="truncate">{t("pkg.viewDetails")}</span>
               </Button>
             </Link>
-            <Link href={`/book-now?package=${pkg.slug}`}>
-              <Button variant="gold" size="sm" className="w-full font-bold">
-                {t("pkg.bookNow")}
+            <Link href={`/book-now?package=${pkg.slug}`} className="min-w-0">
+              <Button variant="gold" size="sm" className="w-full px-2 text-[11px] sm:text-xs font-bold">
+                <span className="truncate">{t("pkg.bookNow")}</span>
               </Button>
             </Link>
             <button
               type="button"
               onClick={handleBrochure}
               disabled={downloading}
-              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-8.5 px-2 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer min-w-0"
             >
-              {downloading ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
-              {downloading ? "PDF Ready" : "Brochure"}
+              {downloading ? <Check className="w-3.5 h-3.5 shrink-0" /> : <Download className="w-3.5 h-3.5 shrink-0" />}
+              <span className="truncate">{downloading ? "PDF Ready" : "Brochure"}</span>
             </button>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <Button variant="emerald" size="sm" className="w-full">
-                <MessageCircle className="w-3.5 h-3.5" />
-                WhatsApp
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="min-w-0">
+              <Button variant="emerald" size="sm" className="w-full px-2 text-[11px] sm:text-xs">
+                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">WhatsApp</span>
               </Button>
             </a>
           </div>

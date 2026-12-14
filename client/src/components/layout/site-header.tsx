@@ -188,7 +188,7 @@ export function SiteHeader() {
         )}
       >
         <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
-          <Link href="/" className="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-lg">
+          <Link href="/" className="min-w-0 shrink focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-lg">
             <JsrLogo />
           </Link>
 

@@ -77,10 +77,10 @@ export function FloatingSupportWidgets() {
       <CallbackModal />
 
       {/* Desktop & Mobile Floating Support Buttons (positioned cleanly above mobile sticky bar) */}
-      <div className="fixed right-4 bottom-20 md:bottom-6 z-40 flex flex-col items-end gap-2.5">
+      <div className="fixed left-3 right-3 sm:left-auto sm:right-4 bottom-20 md:bottom-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none">
         {/* Chat Panel */}
         {isChatOpen && (
-          <div className="w-[calc(100vw-2rem)] max-w-[370px] rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-1">
+          <div className="pointer-events-auto w-full sm:w-[370px] rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-1">
             <div className="bg-[#0F172A] text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center">
@@ -161,17 +161,17 @@ export function FloatingSupportWidgets() {
           type="button"
           onClick={() => setIsCallbackOpen(true)}
           title="Request a Call Back"
-          className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 shadow-lg hover:scale-105 transition-transform text-xs font-semibold cursor-pointer"
+          className="pointer-events-auto hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 shadow-lg hover:scale-105 transition-transform text-xs font-semibold cursor-pointer"
         >
           <PhoneCall className="w-4 h-4 text-sky-500" />
           <span>{t("support.callback")}</span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="pointer-events-auto hidden md:flex items-center gap-2">
           <a
             href={BUSINESS_INFO.phoneHref}
             aria-label="Call JSR Tours and Travels"
-            className="hidden md:inline-flex w-11 h-11 rounded-full bg-[#0EA5E9] hover:bg-sky-600 text-white items-center justify-center shadow-lg hover:scale-105 transition-transform"
+            className="inline-flex w-11 h-11 rounded-full bg-[#0EA5E9] hover:bg-sky-600 text-white items-center justify-center shadow-lg hover:scale-105 transition-transform"
           >
             <Phone className="w-5 h-5" />
           </a>
@@ -181,7 +181,7 @@ export function FloatingSupportWidgets() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#059669] hover:bg-emerald-700 text-white shadow-lg hover:scale-105 transition-transform text-xs font-bold"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#059669] hover:bg-emerald-700 text-white shadow-lg hover:scale-105 transition-transform text-xs font-bold"
           >
             <MessageCircle className="w-4.5 h-4.5" />
             <span>WhatsApp</span>
@@ -199,7 +199,7 @@ export function FloatingSupportWidgets() {
       </div>
 
       {/* Mobile-Only Fixed Bottom Sticky Action Bar (Section 30) */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
         <div className="grid grid-cols-4 gap-1 text-[11px] font-semibold">
           <a
             href={BUSINESS_INFO.phoneHref}

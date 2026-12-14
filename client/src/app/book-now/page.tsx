@@ -344,7 +344,7 @@ function BookNowWizardInner() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       {/* Stepper */}
-      <div className="grid grid-cols-4 gap-2 text-xs font-semibold">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] sm:text-xs font-semibold">
         {[
           { num: 1, label: "Travel Details" },
           { num: 2, label: "Customer Details" },
@@ -471,7 +471,7 @@ function BookNowWizardInner() {
               </div>
             </div>
             <div className="flex justify-end pt-2">
-              <Button variant="emerald" size="lg" onClick={validateStep1}>
+              <Button variant="emerald" size="lg" className="w-full sm:w-auto" onClick={validateStep1}>
                 Continue to Customer Details
               </Button>
             </div>
@@ -537,11 +537,11 @@ function BookNowWizardInner() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm"
               />
             </div>
-            <div className="flex justify-between pt-2">
-              <Button variant="outline" onClick={() => setStep(1)}>
+            <div className="flex flex-col-reverse sm:flex-row justify-between gap-2.5 pt-2">
+              <Button variant="outline" className="w-full sm:w-auto" onClick={() => setStep(1)}>
                 Back
               </Button>
-              <Button variant="emerald" size="lg" onClick={validateStep2}>
+              <Button variant="emerald" size="lg" className="w-full sm:w-auto" onClick={validateStep2}>
                 Review Summary &amp; Offers
               </Button>
             </div>
@@ -553,7 +553,7 @@ function BookNowWizardInner() {
             <h2 className="font-[family-name:var(--font-poppins)] text-xl font-bold">
               Step 3: Review &amp; Offers
             </h2>
-            <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4 text-xs sm:text-sm space-y-1.5">
+            <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/70 p-4 text-xs sm:text-sm space-y-1.5 break-words">
               <p><strong>Package:</strong> {selectedPackage?.title || "Customised Holiday"}</p>
               <p><strong>Destination:</strong> {destination}</p>
               <p><strong>Dates:</strong> {travelDate}{returnDate ? ` to ${returnDate}` : ""}</p>
@@ -570,7 +570,7 @@ function BookNowWizardInner() {
 
             <div className="space-y-2">
               <label htmlFor="bn-coupon" className="block text-xs font-semibold">Promotional Coupon Code (Optional)</label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   id="bn-coupon"
                   value={couponCode}
@@ -631,14 +631,14 @@ function BookNowWizardInner() {
               </label>
             </div>
 
-            <div className="flex justify-between pt-2">
-              <Button variant="outline" onClick={() => setStep(2)} disabled={submitting}>
+            <div className="flex flex-col-reverse sm:flex-row justify-between gap-2.5 pt-2">
+              <Button variant="outline" className="w-full sm:w-auto" onClick={() => setStep(2)} disabled={submitting}>
                 Back
               </Button>
               <Button
                 variant="gold"
                 size="lg"
-                className="font-bold"
+                className="w-full sm:w-auto font-bold"
                 onClick={() => submitBooking(false)}
                 disabled={submitting}
               >

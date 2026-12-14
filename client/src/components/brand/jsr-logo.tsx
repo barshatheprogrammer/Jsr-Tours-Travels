@@ -10,9 +10,9 @@ interface JsrLogoProps {
 }
 
 const SIZE_CLASSES = {
-  sm: "w-9 h-9",
-  md: "w-11 h-11",
-  lg: "w-14 h-14",
+  sm: "w-8 h-8 sm:w-9 sm:h-9",
+  md: "w-9 h-9 sm:w-11 sm:h-11",
+  lg: "w-12 h-12 sm:w-14 sm:h-14",
 } as const;
 
 export function JsrLogo({
@@ -40,10 +40,10 @@ export function JsrLogo({
       </div>
 
       {!compact && (
-        <div className="flex flex-col leading-tight">
+        <div className="flex flex-col leading-tight min-w-0">
           <span
             className={cn(
-              "font-bold tracking-tight text-base sm:text-lg",
+              "font-bold tracking-tight text-sm sm:text-base md:text-lg truncate",
               lightText ? "text-white" : "text-slate-900 dark:text-white"
             )}
           >
@@ -51,7 +51,7 @@ export function JsrLogo({
           </span>
           <span
             className={cn(
-              "text-[10px] sm:text-[11px] font-medium tracking-wide",
+              "text-[9.5px] sm:text-[11px] font-medium tracking-wide truncate",
               lightText ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
             )}
           >

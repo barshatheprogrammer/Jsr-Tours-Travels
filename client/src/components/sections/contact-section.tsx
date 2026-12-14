@@ -220,7 +220,7 @@ export function ContactSection() {
                 <Mail className="w-5 h-5 text-sky-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold text-slate-900 dark:text-white">Email</p>
-                  <a href={BUSINESS_INFO.emailHref} className="text-sky-600 hover:underline">
+                  <a href={BUSINESS_INFO.emailHref} className="text-sky-600 hover:underline break-all">
                     {BUSINESS_INFO.email}
                   </a>
                 </div>
@@ -231,9 +231,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2">
-              <a href={BUSINESS_INFO.phoneHref}>
-                <Button variant="sky" size="sm">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-2">
+              <a href={BUSINESS_INFO.phoneHref} className="w-full sm:w-auto">
+                <Button variant="sky" size="sm" className="w-full sm:w-auto">
                   <Phone className="w-3.5 h-3.5" />
                   Call Now
                 </Button>
@@ -242,19 +242,20 @@ export function ContactSection() {
                 href={buildWhatsAppUrl("Hello JSR Tours and Travels! I would like to get in touch.")}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="w-full sm:w-auto"
               >
-                <Button variant="emerald" size="sm">
+                <Button variant="emerald" size="sm" className="w-full sm:w-auto">
                   <MessageCircle className="w-3.5 h-3.5" />
                   WhatsApp Chat
                 </Button>
               </a>
-              <a href={BUSINESS_INFO.emailHref}>
-                <Button variant="outline" size="sm">
+              <a href={BUSINESS_INFO.emailHref} className="w-full sm:w-auto">
+                <Button variant="outline" size="sm" className="w-full sm:w-auto">
                   <Mail className="w-3.5 h-3.5" />
                   Email Us
                 </Button>
               </a>
-              <Button variant="outline" size="sm" onClick={() => setIsCallbackOpen(true)}>
+              <Button variant="outline" size="sm" className="w-full sm:w-auto" onClick={() => setIsCallbackOpen(true)}>
                 <PhoneCall className="w-3.5 h-3.5" />
                 Request Callback
               </Button>
@@ -282,7 +283,7 @@ export function ContactSection() {
               className="w-full h-64 border-0"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <div className="p-3.5 flex items-center justify-between text-xs">
+            <div className="p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-slate-600 dark:text-slate-300 font-medium">
                 Panagarh, Darjeeling More, Paschim Bardhaman – 713148
               </span>
@@ -290,7 +291,7 @@ export function ContactSection() {
                 href={BUSINESS_INFO.googleMapsSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-emerald-600 hover:underline"
+                className="inline-flex items-center gap-1 font-bold text-emerald-600 hover:underline shrink-0"
               >
                 Get Directions <ExternalLink className="w-3.5 h-3.5" />
               </a>

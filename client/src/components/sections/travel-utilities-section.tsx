@@ -135,14 +135,14 @@ export function TravelUtilitiesSection() {
             <h3 className="font-bold text-base">Currency Converter</h3>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <input
               type="number"
               min={0}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               aria-label="Amount"
-              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"
+              className="col-span-2 sm:col-span-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm"
             />
             <select
               value={fromCurrency}

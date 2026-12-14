@@ -26,7 +26,7 @@ export function OffersSection({ activeCoupons = [] }: { activeCoupons?: CouponRe
 
   return (
     <section id="offers" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-slate-900 to-[#064E3B] text-white p-8 sm:p-12 shadow-2xl border border-slate-800">
+      <div className="rounded-3xl bg-gradient-to-br from-[#0F172A] via-slate-900 to-[#064E3B] text-white p-5 sm:p-8 lg:p-12 shadow-2xl border border-slate-800">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -40,21 +40,22 @@ export function OffersSection({ activeCoupons = [] }: { activeCoupons?: CouponRe
               We never publish fake discounts or artificial countdown timers. Whenever seasonal offers or coupon codes are approved by JSR Tours and Travels, they are listed here and verified server-side.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
             <a
               href={buildWhatsAppUrl(
                 "Hello JSR Tours and Travels! Are there any current seasonal or group offers available for my upcoming trip?"
               )}
               target="_blank"
               rel="noopener noreferrer"
+              className="w-full sm:w-auto"
             >
-              <Button variant="emerald" size="lg">
+              <Button variant="emerald" size="lg" className="w-full sm:w-auto">
                 <MessageCircle className="w-4 h-4" />
                 Ask About Group Offers
               </Button>
             </a>
-            <Link href="/offers">
-              <Button variant="gold" size="lg" className="font-bold">
+            <Link href="/offers" className="w-full sm:w-auto">
+              <Button variant="gold" size="lg" className="w-full sm:w-auto font-bold">
                 View Offers &amp; Coupons
               </Button>
             </Link>

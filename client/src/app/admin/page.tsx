@@ -362,20 +362,20 @@ export default function AdminDashboardPage() {
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 p-5 sm:p-8 space-y-6 overflow-x-hidden">
+      <div className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6 overflow-x-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h1 className="font-[family-name:var(--font-poppins)] text-2xl font-bold text-slate-900 dark:text-white">
+          <h1 className="font-[family-name:var(--font-poppins)] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
             {navItems.find((n) => n.id === tab)?.label}
           </h1>
 
-          <div className="flex items-center gap-2">
-            <div className="relative">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative w-full sm:w-auto">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter records..."
-                className="pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
+                className="w-full sm:w-52 pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
               />
             </div>
             <a href="/api/admin/data?export=enquiries">
