@@ -2,7 +2,7 @@ export const BUSINESS_INFO = {
   brandName: "JSR Tours and Travels",
   shortName: "JSR",
   tagline: "Your Journey, Our Responsibility.",
-  domain: "https://jsrtoursandtravels.com",
+  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://jsr-tours-travels-k621.vercel.app",
   phoneDisplay: "+91 7679829350",
   phoneHref: "tel:+917679829350",
   whatsappNumber: "917679829350",
